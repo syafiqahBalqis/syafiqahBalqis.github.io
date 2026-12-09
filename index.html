@@ -1,909 +1,551 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Niskara. | Nur Syafiqah Balqis</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            /* Custom Palette */
-            --dark-green: #09251C;
-            --rust-orange: #A55704;
-            --light-peach: #F3D2AF;
-            --cream-bg: #F8EADC;
-            --white: #FFFFFF;
-            
-            --transition: all 0.3s ease-in-out;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BALQIS. — Nur Syafiqah Balqis · Creative Developer &amp; Computer Science Student</title>
+  <meta name="description" content="Portfolio of Nur Syafiqah Balqis (balqis.niskara) — Computer Science student and creative developer building full-stack web, mobile and AI-driven projects. Seeking a degree internship.">
+  <meta name="author" content="Nur Syafiqah Balqis">
+  <meta name="theme-color" content="#0B1F17">
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-            scroll-behavior: smooth;
-        }
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BALQIS. — Creative Developer &amp; Computer Science Student">
+  <meta property="og:description" content="Full-stack web, mobile and AI projects by Nur Syafiqah Balqis — balqis.niskara.">
+  <meta property="og:image" content="assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
 
-        body {
-            background-color: var(--cream-bg);
-            background-image: url('assets/images/backg1.png');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            color: var(--dark-green);
-            line-height: 1.7;
-            overflow-x: hidden;
-        }
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-        }
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/balqis-portrait.webp">
+  <link rel="stylesheet" href="css/main.css">
 
-        /* Solid Navigation */
-        .nav-wrapper {
-            position: sticky;
-            top: 1rem;
-            z-index: 1000;
-            margin-top: 1rem;
-        }
+  <script>
+    /* Progressive enhancement: hero pre-states + one-time intro, with a failsafe so content never stays hidden. */
+    (function (d) {
+      d.classList.add('js');
+      try {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        d.classList.add('anim-pending');
+        if (!sessionStorage.getItem('bq-intro')) d.classList.add('is-loading');
+      } catch (e) {}
+      setTimeout(function () { d.classList.remove('anim-pending', 'is-loading'); }, 4000);
+    })(document.documentElement);
+  </script>
 
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 2rem;
-            background-color: var(--dark-green);
-            border-radius: 50px;
-            box-shadow: 0 10px 30px rgba(9, 37, 28, 0.15);
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--cream-bg);
-            text-decoration: none;
-            letter-spacing: -0.5px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-            align-items: center;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--cream-bg);
-            font-weight: 500;
-            font-size: 0.95rem;
-            transition: var(--transition);
-        }
-
-        .nav-links a:hover {
-            color: var(--light-peach);
-        }
-
-        .btn-hire {
-            background-color: var(--rust-orange);
-            color: var(--white) !important;
-            padding: 0.6rem 1.8rem;
-            border-radius: 50px;
-            font-weight: 600 !important;
-            transition: var(--transition);
-            display: inline-block;
-            border: 2px solid var(--rust-orange);
-            text-decoration: none;
-        }
-
-        .btn-hire:hover {
-            background-color: transparent;
-            color: var(--light-peach) !important;
-            border-color: var(--light-peach);
-        }
-
-        .hero .btn-hire:hover {
-            color: var(--rust-orange) !important;
-            border-color: var(--rust-orange);
-        }
-
-        /* Hamburger Menu (Mobile) */
-        .hamburger {
-            display: none;
-            cursor: pointer;
-            border: none;
-            background: transparent;
-            flex-direction: column;
-            gap: 5px;
-            z-index: 1001;
-        }
-
-        .hamburger span {
-            width: 25px;
-            height: 3px;
-            background-color: var(--cream-bg);
-            border-radius: 5px;
-            transition: var(--transition);
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 8rem 0 6rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 4rem;
-        }
-        
-        .hero-content {
-            flex: 1;
-        }
-        
-        .hero-image-container {
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-        }
-        
-        .hero-image {
-            width: 100%;
-            max-width: 400px;
-            border-radius: 30px;
-            box-shadow: 20px 20px 0px var(--rust-orange);
-            border: 4px solid var(--dark-green);
-            transition: var(--transition);
-        }
-        
-        .hero-image:hover {
-            transform: translate(-10px, -10px);
-            box-shadow: 30px 30px 0px var(--light-peach);
-        }
-
-        .tagline {
-            display: inline-block;
-            background-color: var(--light-peach);
-            color: var(--dark-green);
-            padding: 0.5rem 1.5rem;
-            border-radius: 50px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            margin-bottom: 2rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .hero h1 {
-            font-size: 4rem;
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-            color: var(--dark-green);
-            letter-spacing: -1px;
-        }
-
-        .hero p {
-            font-size: 1.1rem;
-            color: var(--dark-green);
-            max-width: 800px;
-            margin-bottom: 2.5rem;
-            opacity: 0.9;
-        }
-
-        /* Typography & Layout */
-        section { padding: 6rem 0; }
-
-        .section-title {
-            font-size: 2.2rem;
-            margin-bottom: 3.5rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            color: var(--dark-green);
-        }
-
-        .section-title::after {
-            content: "";
-            height: 3px;
-            flex-grow: 1;
-            background-color: var(--light-peach);
-            border-radius: 5px;
-        }
-
-        .grid-1 { display: grid; grid-template-columns: 1fr; gap: 2rem; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
-
-        /* Solid Cards */
-        .card {
-            background-color: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            padding: 2.5rem;
-            border-radius: 20px;
-            transition: var(--transition);
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-            border: 1px solid rgba(9, 37, 28, 0.05);
-            box-shadow: 0 10px 30px rgba(9, 37, 28, 0.04);
-        }
-
-        .card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(9, 37, 28, 0.1);
-            border-color: var(--light-peach);
-        }
-
-        .card-header {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            margin-bottom: 1rem;
-        }
-
-        .card h3 { 
-            font-size: 1.4rem; 
-            margin-bottom: 0.3rem; 
-            line-height: 1.3;
-            font-weight: 700;
-            color: var(--dark-green);
-        }
-        
-        .card-subtitle {
-            font-size: 0.85rem;
-            color: var(--rust-orange);
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .card p {
-            color: var(--dark-green);
-            font-size: 0.95rem;
-            margin-bottom: 2rem;
-            flex-grow: 1;
-            opacity: 0.85;
-        }
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-            margin-bottom: 2rem;
-        }
-
-        .tag {
-            background-color: var(--light-peach);
-            color: var(--dark-green);
-            padding: 0.4rem 1rem;
-            border-radius: 8px;
-            font-size: 0.75rem;
-            font-weight: 600;
-        }
-
-        /* Action Buttons */
-        .card-actions {
-            display: flex;
-            gap: 1.2rem;
-            margin-top: auto;
-            border-top: 2px solid var(--cream-bg);
-            padding-top: 1.5rem;
-            flex-wrap: wrap;
-        }
-
-        .btn-link {
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: var(--dark-green);
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-            transition: var(--transition);
-            cursor: pointer;
-        }
-        
-        .btn-link:hover { color: var(--rust-orange); transform: translateX(2px); }
-        .btn-video { color: var(--rust-orange); } 
-
-        /* Shared Modal Styles */
-        .modal-overlay {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(9, 37, 28, 0.8); 
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 2000;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.4s ease;
-        }
-
-        .modal-overlay.active {
-            opacity: 1;
-            pointer-events: all;
-        }
-
-        .modal-content {
-            background: var(--cream-bg);
-            padding: 2.5rem;
-            border-radius: 20px;
-            width: 95%;
-            max-width: 900px;
-            position: relative;
-            transform: translateY(30px) scale(0.95);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
-        }
-
-        .modal-overlay.active .modal-content { 
-            transform: translateY(0) scale(1); 
-        }
-
-        .close-modal {
-            position: absolute;
-            top: 1.5rem;
-            right: 1.5rem;
-            background: var(--light-peach);
-            border: none;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            font-size: 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            color: var(--dark-green);
-            transition: var(--transition);
-            z-index: 10;
-        }
-
-        .close-modal:hover {
-            background: var(--rust-orange);
-            color: var(--white);
-            transform: rotate(90deg);
-        }
-
-        .video-container {
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            background: var(--dark-green);
-            border-radius: 12px;
-            overflow: hidden;
-            margin-top: 1.5rem;
-        }
-
-        .video-container video, .video-container iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        /* Photo Gallery Modal */
-        .gallery-viewport {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            background: var(--dark-green);
-            border-radius: 12px;
-            overflow: hidden;
-            margin-top: 1.2rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .gallery-viewport img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            display: block;
-        }
-
-        .gallery-nav-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(243, 210, 175, 0.9);
-            color: var(--dark-green);
-            border: none;
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            font-size: 1.2rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: var(--transition);
-        }
-
-        .gallery-nav-btn:hover {
-            background: var(--rust-orange);
-            color: var(--white);
-        }
-
-        .gallery-prev { left: 1rem; }
-        .gallery-next { right: 1rem; }
-
-        .gallery-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 1rem;
-            gap: 1rem;
-            font-size: 0.9rem;
-            color: var(--dark-green);
-        }
-
-        .gallery-counter {
-            background: var(--light-peach);
-            padding: 0.3rem 0.9rem;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 0.8rem;
-            white-space: nowrap;
-        }
-
-        footer {
-            text-align: center;
-            padding: 4rem 0;
-            margin-top: 2rem;
-            background-color: var(--dark-green);
-            color: var(--cream-bg);
-            border-top-left-radius: 50px;
-            border-top-right-radius: 50px;
-        }
-
-        footer a {
-            color: var(--light-peach);
-            text-decoration: none;
-            margin: 0 0.5rem;
-            transition: var(--transition);
-        }
-
-        footer a:hover {
-            color: var(--rust-orange);
-        }
-
-        /* Mobile Responsiveness */
-        @media (max-width: 900px) {
-            .hero { flex-direction: column; text-align: center; padding-top: 4rem; }
-            .hero-image-container { order: -1; margin-bottom: 2rem; }
-            .hero-image { max-width: 300px; }
-            .hero h1 { font-size: 3rem; }
-            .section-title { font-size: 1.8rem; }
-            .grid-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-        }
-
-        @media (max-width: 768px) {
-            section { padding: 4rem 0; }
-            .hero h1 { font-size: 2.4rem; }
-            .hero p { font-size: 1rem; padding: 0 1rem; }
-            .grid-2 { grid-template-columns: 1fr; }
-            
-            nav { padding: 1rem 1.5rem; border-radius: 20px; }
-            .hamburger { display: flex; }
-            
-            .nav-links {
-                position: absolute;
-                top: 110%;
-                left: 0;
-                right: 0;
-                background-color: var(--dark-green);
-                flex-direction: column;
-                padding: 2rem;
-                border-radius: 20px;
-                box-shadow: 0 10px 30px rgba(9, 37, 28, 0.2);
-                gap: 1.5rem;
-                opacity: 0;
-                visibility: hidden;
-                transform: translateY(-10px);
-                transition: var(--transition);
-            }
-
-            .nav-links.active {
-                opacity: 1;
-                visibility: visible;
-                transform: translateY(0);
-            }
-
-            /* Hamburger Animation */
-            .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
-            .hamburger.active span:nth-child(2) { opacity: 0; }
-            .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
-            
-            .card { padding: 1.8rem; }
-            .modal-content { padding: 1.5rem; border-radius: 16px; }
-            .gallery-nav-btn { width: 34px; height: 34px; font-size: 1rem; }
-            
-            footer { border-top-left-radius: 30px; border-top-right-radius: 30px; }
-        }
-    </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Nur Syafiqah Balqis Binti Sharizal",
+    "alternateName": ["BALQIS.", "balqis.niskara"],
+    "description": "Bachelor of Computer Science (Hons.) student and creative developer.",
+    "sameAs": [
+      "https://github.com/syafiqahBalqis",
+      "https://www.linkedin.com/in/nursyafiqahbalqis04/"
+    ]
+  }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <div class="container">
-        <div class="nav-wrapper">
-            <nav>
-                <a href="#" class="logo">Niskara.</a>
-                
-                <button class="hamburger" id="hamburger-menu" aria-label="Toggle navigation">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
+  <!-- Intro loader (JS only, skipped for reduced motion / repeat visits) -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__sig mono">balqis.niskara</div>
+    <div class="loader__count"><span class="loader__num">00</span></div>
+    <div class="loader__bar"><span></span></div>
+  </div>
 
-                <ul class="nav-links" id="nav-links">
-                    <li><a href="#about" onclick="closeNav()">About</a></li>
-                    <li><a href="#experience" onclick="closeNav()">Experience</a></li>
-                    <li><a href="#projects" onclick="closeNav()">Projects</a></li>
-                    <li><a href="mailto:syfqhblqs04@gmail.com" class="btn-hire">Say Hello</a></li>
-                </ul>
-            </nav>
-        </div>
+  <!-- Navigation -->
+  <header class="nav" data-nav>
+    <a class="nav__mark" href="#top" aria-label="BALQIS. — back to top">BALQIS<span class="dot">.</span></a>
+    <span class="nav__sig mono" aria-hidden="true">balqis.niskara</span>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#about"><span data-roll>About</span></a>
+      <a href="#toolkit"><span data-roll>Toolkit</span></a>
+      <a href="#experience"><span data-roll>Experience</span></a>
+      <a href="#work"><span data-roll>Work</span></a>
+      <a href="#contact" class="nav__cta"><span>Say hello</span></a>
+    </nav>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="nav__toggle-label">Menu</span>
+      <span class="nav__toggle-icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </header>
 
-        <header class="hero" id="about">
-            <div class="hero-content">
-                <div class="tagline">Seeking Degree Internship</div>
-                <h1>Nur Syafiqah Balqis Binti Sharizal</h1>
-
-                <p class="intro">
-                    As a <strong>Bachelor of Computer Science (Hons.) student</strong>, I am passionate about exploring different areas of technology and discovering how they can be applied to solve real-world problems. From <strong>web and mobile development to cybersecurity, cloud computing, AI, and emerging technologies</strong>, I enjoy experimenting with new tools, learning new skills, and challenging myself beyond what I have learned. I am eager to gain hands-on industry experience, contribute to meaningful projects, and continuously grow as a technology professional.
-                </p>
-
-                <a href="mailto:syfqhblqs04@gmail.com" class="btn-hire" style="margin-top: 1rem;">Let's Connect</a>
-            </div>
-            
-            <div class="hero-image-container">
-                <img src="assets/images/profile_pic/balqis basco3.png" alt="Nur Syafiqah Balqis" class="hero-image">
-            </div>
-        </header>
-
-        <section id="experience">
-            <h2 class="section-title">Professional Experience</h2>
-            <div class="grid-1">
-                <div class="card">
-                    <div class="card-header">
-                        <span class="card-subtitle">Exiatec Technology Sdn. Bhd</span>
-                        <h3>Software Apprentice Intern</h3>
-                    </div>
-                    <p>Built the eebina.com website utilizing WordPress, customizing themes, plugins, and content to meet functional requirements. Developed prototype mobile applications utilizing Flutter and engineered a basic car movement simulation using C# in Unity.</p>
-                    <div class="tags">
-                        <span class="tag">Flutter</span>
-                        <span class="tag">C# Unity</span>
-                        <span class="tag">WordPress</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="projects">
-            <h2 class="section-title">Engineering & Architecture</h2>
-            <div class="grid-3">
-
-                <!-- 1. Traffic Light -->
-                <div class="card">
-                    <div class="card-header">
-                        <span class="card-subtitle">Final Year Project (Degree)</span>
-                        <h3>Smart V2I Traffic Signal Management System</h3>
-                    </div>
-                    <p>Developed an optimized cyber-physical intelligent transportation system (ITS) utilizing YOLOv11 for edge-computed vehicle queue estimation, Eclipse SUMO for simulation, and TraCI API middleware. Features a dynamic Longest Queue First (LQF) adaptive control architecture with fail-safe protocols.</p>
-                    <div class="tags">
-                        <span class="tag">Python</span>
-                        <span class="tag">YOLOv11</span>
-                        <span class="tag">Eclipse SUMO</span>
-                        <span class="tag">TraCI API</span>
-                    </div>
-                    <div class="card-actions">
-                        <a onclick="openGallery('traffic-gallery')" class="btn-link">View Photos 🖼️</a>
-                        <a onclick="openModal('traffic-demo')" class="btn-link btn-video">Watch Demo 🎬</a>
-                    </div>
-                </div>
-
-                <!-- 2. SapuJerr -->
-                <div class="card">
-                    <div class="card-header">
-                        <span class="card-subtitle">Campus Transportation</span>
-                        <h3>SapuJerr e-Hailing Platform</h3>
-                    </div>
-                    <p>Engineered the entire campus e-hailing web ecosystem from end-to-end. Designed the complete architecture connecting university students with drivers, handling secure logins, ride bookings, and real-time destination matching.</p>
-                    <div class="tags">
-                        <span class="tag">Java</span>
-                        <span class="tag">Jakarta EE</span>
-                        <span class="tag">MySQL</span>
-                        <span class="tag">Railway</span>
-                    </div>
-                    <div class="card-actions">
-                        <a href="https://sapujerr-live-production.up.railway.app/" target="_blank" class="btn-link">Live Site ↗</a>
-                    </div>
-                </div>
-
-                <!-- 3. Cafe Bunga -->
-                <div class="card">
-                    <div class="card-header">
-                        <span class="card-subtitle">Restaurant Management</span>
-                        <h3>Cafe Bunga System</h3>
-                    </div>
-                    <p>Built an end-to-end student restaurant ordering web platform featuring secure logins, real-time database management, and an intuitive UI to streamline daily cafe operations.</p>
-                    <div class="tags">
-                        <span class="tag">PHP</span>
-                        <span class="tag">MySQL</span>
-                        <span class="tag">HTML/CSS/JS</span>
-                    </div>
-                    <div class="card-actions">
-                        <a href="https://cafebunga-production-2b8e.up.railway.app/" target="_blank" class="btn-link">Live Site ↗</a>
-                    </div>
-                </div>
-
-                <!-- 4. TaukeBot -->
-                <div class="card">
-                    <div class="card-header">
-                        <span class="card-subtitle">Financial Tracker</span>
-                        <h3>TaukeBot AI Assistant</h3>
-                    </div>
-                    <p>Built an automated financial tracker for local hawkers featuring GPT-4o vision for receipt OCR, DALL-E 3 image generation, gamified XP progression, Chart.js analytics, and voice input integration.</p>
-                    <div class="tags">
-                        <span class="tag">GPT-4o Vision</span>
-                        <span class="tag">Chart.js</span>
-                        <span class="tag">Python</span>
-                    </div>
-                    <div class="card-actions">
-                        <a onclick="openModal('taukebot-demo')" class="btn-link btn-video">Watch Demo 🎬</a>
-                    </div>
-                </div>
-
-                <!-- 5. EmoCare -->
-                <div class="card">
-                    <div class="card-header">
-                        <span class="card-subtitle">Web Application</span>
-                        <h3>EmoCare</h3>
-                    </div>
-                    <p>Developed an educator-student emotion tracking web application implementing role-based class filtering and custom aesthetic UI designs to monitor classroom wellness.</p>
-                    <div class="tags">
-                        <span class="tag">Python</span>
-                        <span class="tag">Streamlit</span>
-                        <span class="tag">UI/UX</span>
-                    </div>
-                    <div class="card-actions">
-                        <a onclick="openModal('emocare-demo')" class="btn-link btn-video">Watch Demo 🎬</a>
-                    </div>
-                </div>
-
-                <!-- 6. Digital Wedding Platform -->
-                <div class="card">
-                    <div class="card-header">
-                        <span class="card-subtitle">Commercial Template</span>
-                        <h3>Digital Wedding Platform</h3>
-                    </div>
-                    <p>Designed and launched a fully responsive digital wedding invitation featuring a seamless RSVP system. Guest data is automatically synced to Google Sheets in real-time for easy management.</p>
-                    <div class="tags">
-                        <span class="tag">HTML/Tailwind CSS</span>
-                        <span class="tag">JavaScript</span>
-                        <span class="tag">Google Sheets API</span>
-                    </div>
-                    <div class="card-actions">
-                        <a href="https://wedding-template-01-cyan.vercel.app/" target="_blank" class="btn-link">Live Site ↗</a>
-                    </div>
-                </div>
-
-                <!-- 7. Farz Creative -->
-                <div class="card">
-                    <div class="card-header">
-                        <span class="card-subtitle">Digital Agency Website</span>
-                        <h3>Farz Creative Website</h3>
-                    </div>
-                    <p>Engineered the primary Farz Creative corporate website to showcase digital agency services, custom digital invitations, full-stack web solutions, and brand redesign portfolios with a responsive, conversion-focused interface.</p>
-                    <div class="tags">
-                        <span class="tag">Full-Stack Development</span>
-                        <span class="tag">UI/UX Design</span>
-                        <span class="tag">Web Architecture</span>
-                    </div>
-                    <div class="card-actions">
-                        <a href="https://farzcreative.com/" target="_blank" class="btn-link">Live Site ↗</a>
-                    </div>
-                </div>
-
-                <!-- 8. JJE Auto -->
-                <div class="card">
-                    <div class="card-header">
-                        <span class="card-subtitle">Business System Spec</span>
-                        <h3>JJE Auto Website</h3>
-                    </div>
-                    <p>Designed a comprehensive web-based inventory management and booking system specification alongside a complete business case study to streamline local operations.</p>
-                    <div class="tags">
-                        <span class="tag">Business Analysis</span>
-                        <span class="tag">System Spec</span>
-                    </div>
-                    <div class="card-actions">
-                        <a onclick="openModal('jje-auto-demo')" class="btn-link btn-video">Watch Demo 🎬</a>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <section id="certifications">
-            <h2 class="section-title">Competitions & Training</h2>
-            <div class="grid-2">
-                <div class="card">
-                    <h3>Security & Technical Training</h3>
-                    <ul style="list-style-position: inside; color: var(--dark-green); font-size: 0.95rem; margin-top: 1rem; line-height: 1.8; opacity: 0.9;">
-                        <li>AI Security Learning Path - TryHackMe (November 2026)</li>
-                        <li>Understanding Digital Transformation - MyDigital Corporation</li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <h3>Competitions</h3>
-                    <ul style="list-style-position: inside; color: var(--dark-green); font-size: 0.95rem; margin-top: 1rem; line-height: 1.8; opacity: 0.9;">
-                        <li>Participant, Malaysia Data Innovation Talent Datathon (MDIT)</li>
-                        <li>Participant, Program Jaguh Keusahawanan Nasional Siri 4/2026</li>
-                        <li>Participant, Perak State Innovation Convention 2026</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
+  <!-- Full-screen menu (mobile / tablet) -->
+  <div class="menu" id="menu" hidden>
+    <nav class="menu__links" aria-label="Mobile">
+      <a href="#about"><span class="mono">02</span>About</a>
+      <a href="#toolkit"><span class="mono">03</span>Toolkit</a>
+      <a href="#experience"><span class="mono">04</span>Experience</a>
+      <a href="#work"><span class="mono">05</span>Work</a>
+      <a href="#education"><span class="mono">06</span>Education</a>
+      <a href="#contact"><span class="mono">07</span>Contact</a>
+    </nav>
+    <div class="menu__foot mono">
+      <a href="mailto:syfqhblqs04@gmail.com">syfqhblqs04@gmail.com</a>
+      <span>balqis.niskara — 2026</span>
     </div>
+  </div>
 
-    <footer>
-        <div class="container">
-            <p style="font-weight: 500; font-size: 1.1rem; margin-bottom: 0.5rem;">&copy; 2026 Niskara. Designed and developed by Qis 𑣲⋆.</p>
-            <p style="font-size: 0.9rem; opacity: 0.9;">
-                <a href="https://github.com/syafiqahBalqis" target="_blank">GitHub</a> | 
-                <a href="https://syafiqahbalqis.github.io/" target="_blank">Legacy Portfolio</a> |
-                <a href="https://www.linkedin.com/in/nursyafiqahbalqis04/" target="_blank">LinkedIn</a>
-            </p>
+  <main id="main">
+
+    <!-- 01 · HERO -->
+    <section class="hero" id="top" data-theme="dark" aria-labelledby="hero-title">
+      <div class="hero__grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+      <div class="hero__meta mono">
+        <p class="hero__meta-item" data-hero-fade>(01) — Portfolio 2026</p>
+        <p class="hero__meta-item" data-hero-fade>Creative developer<br>Computer Science student</p>
+        <p class="hero__meta-item hero__status" data-hero-fade><span class="pulse" aria-hidden="true"></span>Seeking a degree internship</p>
+      </div>
+
+      <figure class="hero__portrait" data-portrait>
+        <div class="hero__portrait-frame">
+          <img src="assets/img/balqis-portrait.webp" width="900" height="1353" alt="Portrait of Nur Syafiqah Balqis, arms crossed, wearing a navy and yellow jacket and a beige hijab." fetchpriority="high">
         </div>
-    </footer>
+        <figcaption class="mono">fig. 01 — Nur Syafiqah Balqis</figcaption>
+        <span class="crop crop--tl" aria-hidden="true"></span>
+        <span class="crop crop--br" aria-hidden="true"></span>
+      </figure>
 
-    <!-- Global Video Modal -->
-    <div class="modal-overlay" id="videoModal" onclick="closeModal(event)">
-        <div class="modal-content" onclick="event.stopPropagation()">
-            <button class="close-modal" onclick="closeModal(event)" aria-label="Close Modal">&times;</button>
-            <h3 id="modalTitle" style="margin-bottom: 0.5rem; font-size: 1.5rem; color: var(--dark-green);">Project Demo</h3>
-            <p style="font-size: 0.95rem; color: var(--rust-orange); font-weight: 600; margin-bottom: 1rem;">Watch the system in action.</p>
-            
-            <div class="video-container">
-                <iframe id="demoPlayer" src="" allowfullscreen allow="autoplay; encrypted-media"></iframe> 
+      <div class="hero__intro">
+        <p class="hero__lead" data-hero-fade>
+          A Computer Science student and creative developer exploring how
+          <em>web, mobile, AI</em> and emerging technology can solve real-world problems.
+        </p>
+        <div class="hero__actions" data-hero-fade>
+          <a class="btn btn--light" href="#work" data-magnetic>View selected work <span aria-hidden="true">↓</span></a>
+          <a class="btn btn--ghost" href="#contact" data-magnetic>Get in touch <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <h1 class="hero__name" id="hero-title">
+        <span class="sr-only">BALQIS. — Nur Syafiqah Balqis Binti Sharizal</span>
+        <span class="hero__name-letters" aria-hidden="true"><span class="ch">B</span><span class="ch">A</span><span class="ch">L</span><span class="ch">Q</span><span class="ch">I</span><span class="ch">S</span><span class="ch ch--dot">.</span></span>
+      </h1>
+
+      <div class="marquee mono" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Creative developer ✳ Computer Science student ✳ Aspiring software engineer ✳ Full-stack enthusiast ✳ balqis.niskara ✳&nbsp;</span>
+          <span>Creative developer ✳ Computer Science student ✳ Aspiring software engineer ✳ Full-stack enthusiast ✳ balqis.niskara ✳&nbsp;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · ABOUT -->
+    <section class="section about" id="about" data-theme="light" aria-labelledby="about-title">
+      <div class="label mono"><span>(02) About</span><span>balqis.niskara</span></div>
+
+      <h2 class="display about__title" id="about-title" data-split>
+        Exploring technology to solve <em class="hl">real-world</em> problems.
+      </h2>
+
+      <div class="about__body">
+        <p class="about__text" data-words>
+          As a <strong>Bachelor of Computer Science (Hons.) student</strong>, I am passionate about exploring different areas of technology and discovering how they can be applied to solve real-world problems. From <strong>web and mobile development to cybersecurity, cloud computing, AI, and emerging technologies</strong>, I enjoy experimenting with new tools, learning new skills, and challenging myself beyond what I have learned. I am eager to gain hands-on industry experience, contribute to meaningful projects, and continuously grow as a technology professional.
+        </p>
+
+        <dl class="facts" data-reveal>
+          <div class="facts__row"><dt class="mono">Name</dt><dd>Nur Syafiqah Balqis Binti Sharizal</dd></div>
+          <div class="facts__row"><dt class="mono">Studying</dt><dd>Bachelor of Computer Science (Hons.)</dd></div>
+          <div class="facts__row"><dt class="mono">Looking for</dt><dd>Degree internship</dd></div>
+          <div class="facts__row"><dt class="mono">Interests</dt><dd>Web &amp; mobile, cybersecurity, cloud, AI, emerging tech</dd></div>
+          <div class="facts__row"><dt class="mono">Signature</dt><dd class="mono">balqis.niskara</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 03 · TOOLKIT -->
+    <section class="section toolkit" id="toolkit" data-theme="dark" aria-labelledby="toolkit-title">
+      <div class="label mono"><span>(03) Toolkit</span><span>Verified in projects below</span></div>
+
+      <h2 class="display" id="toolkit-title" data-split>Tools I <em class="hl">build</em> with.</h2>
+      <p class="section__note">No percentages, no padding — every entry below appears in a project or role on this page.</p>
+
+      <ul class="skills" role="list">
+        <li class="skills__row" data-reveal>
+          <span class="skills__num mono">01</span>
+          <h3 class="skills__cat">Languages</h3>
+          <p class="skills__items">Python <i>/</i> Java <i>/</i> JavaScript <i>/</i> PHP <i>/</i> C# <i>/</i> SQL</p>
+          <p class="skills__src mono">V2I · SapuJerr · Cafe Bunga · Unity sim</p>
+        </li>
+        <li class="skills__row" data-reveal>
+          <span class="skills__num mono">02</span>
+          <h3 class="skills__cat">Frontend</h3>
+          <p class="skills__items">HTML <i>/</i> CSS <i>/</i> Tailwind CSS <i>/</i> Chart.js <i>/</i> Leaflet <i>/</i> Streamlit</p>
+          <p class="skills__src mono">Travel Buddy · Wedding · TaukeBot · EmoCare</p>
+        </li>
+        <li class="skills__row" data-reveal>
+          <span class="skills__num mono">03</span>
+          <h3 class="skills__cat">Backend</h3>
+          <p class="skills__items">Node.js <i>/</i> Express.js <i>/</i> Jakarta EE <i>/</i> Argon2</p>
+          <p class="skills__src mono">Travel Buddy · SapuJerr</p>
+        </li>
+        <li class="skills__row" data-reveal>
+          <span class="skills__num mono">04</span>
+          <h3 class="skills__cat">Database</h3>
+          <p class="skills__items">PostgreSQL <i>/</i> MySQL <i>/</i> Google Sheets API</p>
+          <p class="skills__src mono">Travel Buddy · SapuJerr · Cafe Bunga · Wedding</p>
+        </li>
+        <li class="skills__row" data-reveal>
+          <span class="skills__num mono">05</span>
+          <h3 class="skills__cat">AI &amp; Machine Learning</h3>
+          <p class="skills__items">YOLOv11 <i>/</i> GPT-4o Vision <i>/</i> DALL·E 3 <i>/</i> Eclipse SUMO <i>/</i> TraCI API</p>
+          <p class="skills__src mono">V2I Traffic System · TaukeBot</p>
+        </li>
+        <li class="skills__row" data-reveal>
+          <span class="skills__num mono">06</span>
+          <h3 class="skills__cat">Mobile &amp; Interactive</h3>
+          <p class="skills__items">Flutter <i>/</i> Unity</p>
+          <p class="skills__src mono">Exiatec internship</p>
+        </li>
+        <li class="skills__row" data-reveal>
+          <span class="skills__num mono">07</span>
+          <h3 class="skills__cat">APIs &amp; Maps</h3>
+          <p class="skills__items">OpenStreetMap <i>/</i> Nominatim <i>/</i> Overpass <i>/</i> OpenRouteService <i>/</i> Open-Meteo <i>/</i> MET Malaysia</p>
+          <p class="skills__src mono">Travel Buddy</p>
+        </li>
+        <li class="skills__row" data-reveal>
+          <span class="skills__num mono">08</span>
+          <h3 class="skills__cat">Tools &amp; Platforms</h3>
+          <p class="skills__items">Git &amp; GitHub <i>/</i> WordPress <i>/</i> Railway <i>/</i> Render <i>/</i> Vercel</p>
+          <p class="skills__src mono">Deployments &amp; eebina.com</p>
+        </li>
+        <li class="skills__row" data-reveal>
+          <span class="skills__num mono">09</span>
+          <h3 class="skills__cat">Practice</h3>
+          <p class="skills__items">UI/UX Design <i>/</i> System Specification <i>/</i> Business Analysis</p>
+          <p class="skills__src mono">EmoCare · Farz Creative · JJE Auto</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 04 · EXPERIENCE -->
+    <section class="section experience" id="experience" data-theme="light" aria-labelledby="experience-title">
+      <div class="label mono"><span>(04) Experience</span><span>Professional</span></div>
+
+      <h2 class="display" id="experience-title" data-split>Where I've been <em class="hl">building</em>.</h2>
+
+      <ol class="timeline" role="list">
+        <li class="timeline__item" data-reveal>
+          <span class="timeline__node mono" aria-hidden="true">01</span>
+          <div class="timeline__head">
+            <p class="timeline__org mono">Exiatec Technology Sdn. Bhd</p>
+            <h3 class="timeline__role">Software Apprentice Intern</h3>
+          </div>
+          <ul class="timeline__list">
+            <li>Built the <strong>eebina.com</strong> website using WordPress, customising themes, plugins and content to meet functional requirements.</li>
+            <li>Developed prototype mobile applications using <strong>Flutter</strong>.</li>
+            <li>Engineered a basic car movement simulation using <strong>C# in Unity</strong>.</li>
+          </ul>
+          <ul class="tags" role="list">
+            <li>Flutter</li><li>C# Unity</li><li>WordPress</li>
+          </ul>
+        </li>
+        <li class="timeline__item timeline__item--next" data-reveal>
+          <span class="timeline__node mono" aria-hidden="true">02</span>
+          <div class="timeline__head">
+            <p class="timeline__org mono">Next chapter</p>
+            <h3 class="timeline__role">Degree internship — <em>your team?</em></h3>
+          </div>
+          <p class="timeline__next">I'm looking for a degree internship where I can gain hands-on industry experience and contribute to meaningful projects.</p>
+          <a class="link-arrow" href="#contact">Start a conversation <span aria-hidden="true">→</span></a>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 05 · WORK -->
+    <section class="section work" id="work" data-theme="dark" aria-labelledby="work-title">
+      <div class="label mono"><span>(05) Selected work</span><span>09 projects</span></div>
+
+      <h2 class="display" id="work-title" data-split>Projects, <em class="hl">shipped</em> &amp; studied.</h2>
+
+      <!-- Featured 01 — Travel Buddy -->
+      <article class="feature" aria-labelledby="p-travel">
+        <div class="feature__media" data-cursor="Visit">
+          <a class="feature__media-link" href="https://travel-buddy-project-maff.onrender.com" target="_blank" rel="noopener" aria-label="Open Travel Buddy live website (opens in new tab)">
+            <div class="browser browser--main" data-clip>
+              <div class="browser__bar mono"><i></i><i></i><i></i><span>travel-buddy-project-maff.onrender.com</span></div>
+              <img src="assets/img/travel-buddy-hero.webp" width="1400" height="875" loading="lazy" alt="Travel Buddy landing page: 'Your next adventure starts here' over a beach photo, with Plan B and expense-split highlights.">
             </div>
+            <div class="browser browser--alt" data-parallax="-0.12">
+              <div class="browser__bar mono"><i></i><i></i><i></i><span>#features</span></div>
+              <img src="assets/img/travel-buddy-features.webp" width="1400" height="875" loading="lazy" alt="Travel Buddy features section showing the Smart Itinerary Planner and Hidden Gems Discovery cards.">
+            </div>
+          </a>
         </div>
+        <div class="feature__body">
+          <p class="feature__idx mono">01 / Full-stack web application</p>
+          <h3 class="feature__title" id="p-travel">Travel Buddy</h3>
+          <p class="feature__desc">A full-stack travel planning web application designed to help users organise trips, create itineraries, discover local attractions and manage group travel expenses in one platform.</p>
+          <ul class="feature__list">
+            <li><span class="mono">→</span> Smart itinerary planner — day-by-day plans tuned to the destination, crew and travel personality</li>
+            <li><span class="mono">→</span> Plan B alternatives — weather-aware swaps when plans change</li>
+            <li><span class="mono">→</span> Hidden gems discovery — local favourites checked against real map data</li>
+            <li><span class="mono">→</span> Group expense tracker — the fewest transfers to settle everyone up</li>
+            <li><span class="mono">→</span> AI travel assistant — English, Bahasa Melayu or rojak</li>
+          </ul>
+          <ul class="tags" role="list">
+            <li>Node.js</li><li>Express.js</li><li>PostgreSQL</li><li>Argon2</li><li>Leaflet</li><li>OpenStreetMap</li><li>Nominatim</li><li>Overpass API</li><li>OpenRouteService</li><li>Open-Meteo</li><li>MET Malaysia API</li><li>HTML/CSS/JS</li>
+          </ul>
+          <div class="feature__actions">
+            <a class="btn btn--light" href="https://travel-buddy-project-maff.onrender.com" target="_blank" rel="noopener">Live website <span aria-hidden="true">↗</span></a>
+            <a class="btn btn--ghost" href="https://github.com/syafiqahBalqis/travel-buddy-project" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Featured 02 — Smart V2I -->
+      <article class="feature feature--flip" aria-labelledby="p-v2i">
+        <div class="feature__media" data-cursor="View">
+          <button class="feature__media-link" type="button" data-gallery="traffic" aria-label="Open Smart V2I dashboard screenshots">
+            <div class="browser browser--main" data-clip>
+              <div class="browser__bar mono"><i></i><i></i><i></i><span>v2i — control dashboard</span></div>
+              <img src="assets/img/traffic-dashboard-1.webp" width="1400" height="666" loading="lazy" alt="Smart V2I traffic control dashboard showing a live intersection twin, queue counts and a queue trajectory chart.">
+            </div>
+            <div class="browser browser--alt" data-parallax="-0.12">
+              <div class="browser__bar mono"><i></i><i></i><i></i><span>overview 02</span></div>
+              <img src="assets/img/traffic-dashboard-2.webp" width="1400" height="661" loading="lazy" alt="Second view of the Smart V2I traffic control dashboard.">
+            </div>
+          </button>
+        </div>
+        <div class="feature__body">
+          <p class="feature__idx mono">02 / Final Year Project (Degree)</p>
+          <h3 class="feature__title" id="p-v2i">Smart V2I Traffic Signal Management System</h3>
+          <p class="feature__desc">Developed an optimized cyber-physical intelligent transportation system (ITS) utilizing YOLOv11 for edge-computed vehicle queue estimation, Eclipse SUMO for simulation, and TraCI API middleware. Features a dynamic Longest Queue First (LQF) adaptive control architecture with fail-safe protocols.</p>
+          <ul class="tags" role="list">
+            <li>Python</li><li>YOLOv11</li><li>Eclipse SUMO</li><li>TraCI API</li>
+          </ul>
+          <div class="feature__actions">
+            <button class="btn btn--light" type="button" data-gallery="traffic">View dashboard <span aria-hidden="true">⧉</span></button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Featured 03 — SapuJerr -->
+      <article class="feature" aria-labelledby="p-sapujerr">
+        <div class="feature__media feature__media--single" data-cursor="Visit">
+          <a class="feature__media-link" href="https://sapujerr-live-production.up.railway.app/" target="_blank" rel="noopener" aria-label="Open SapuJerr live website (opens in new tab)">
+            <div class="browser browser--main" data-clip>
+              <div class="browser__bar mono"><i></i><i></i><i></i><span>sapujerr-live-production.up.railway.app</span></div>
+              <img src="assets/img/sapujerr.webp" width="1400" height="619" loading="lazy" alt="SapuJerr landing page: 'Skip the Walk. Ride the Vibe.' with a phone mock-up of the booking screen.">
+            </div>
+          </a>
+        </div>
+        <div class="feature__body">
+          <p class="feature__idx mono">03 / Campus transportation</p>
+          <h3 class="feature__title" id="p-sapujerr">SapuJerr e-Hailing Platform</h3>
+          <p class="feature__desc">Engineered the entire campus e-hailing web ecosystem from end-to-end. Designed the complete architecture connecting university students with drivers, handling secure logins, ride bookings, and real-time destination matching.</p>
+          <ul class="tags" role="list">
+            <li>Java</li><li>Jakarta EE</li><li>MySQL</li><li>Railway</li>
+          </ul>
+          <div class="feature__actions">
+            <a class="btn btn--light" href="https://sapujerr-live-production.up.railway.app/" target="_blank" rel="noopener">Live site <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project index -->
+      <div class="index" aria-labelledby="index-title">
+        <div class="index__head">
+          <h3 class="index__title" id="index-title">More projects</h3>
+          <span class="mono">04 — 09</span>
+        </div>
+
+        <ul class="index__list" role="list">
+          <li class="index__row" data-preview="assets/img/cafe-bunga.webp" data-reveal>
+            <span class="index__num mono">04</span>
+            <div class="index__name">
+              <h4>Cafe Bunga System</h4>
+              <p class="mono">Restaurant management</p>
+            </div>
+            <p class="index__desc">Built an end-to-end student restaurant ordering web platform featuring secure logins, real-time database management, and an intuitive UI to streamline daily cafe operations.</p>
+            <ul class="tags tags--sm" role="list"><li>PHP</li><li>MySQL</li><li>HTML/CSS/JS</li></ul>
+            <div class="index__actions">
+              <a class="link-arrow" href="https://cafebunga-production-2b8e.up.railway.app/" target="_blank" rel="noopener">Live site <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+
+          <li class="index__row" data-preview="assets/img/wedding-2.webp" data-reveal>
+            <span class="index__num mono">05</span>
+            <div class="index__name">
+              <h4>Digital Wedding Platform</h4>
+              <p class="mono">Commercial template</p>
+            </div>
+            <p class="index__desc">Designed and launched a fully responsive digital wedding invitation featuring a seamless RSVP system. Guest data is automatically synced to Google Sheets in real-time for easy management.</p>
+            <ul class="tags tags--sm" role="list"><li>HTML/Tailwind CSS</li><li>JavaScript</li><li>Google Sheets API</li></ul>
+            <div class="index__actions">
+              <a class="link-arrow" href="https://wedding-template-01-cyan.vercel.app/" target="_blank" rel="noopener">Live site <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+
+          <li class="index__row" data-reveal>
+            <span class="index__num mono">06</span>
+            <div class="index__name">
+              <h4>TaukeBot AI Assistant</h4>
+              <p class="mono">Financial tracker</p>
+            </div>
+            <p class="index__desc">Built an automated financial tracker for local hawkers featuring GPT-4o vision for receipt OCR, DALL-E 3 image generation, gamified XP progression, Chart.js analytics, and voice input integration.</p>
+            <ul class="tags tags--sm" role="list"><li>GPT-4o Vision</li><li>Chart.js</li><li>Python</li></ul>
+            <div class="index__actions">
+              <button class="link-arrow" type="button" data-video="taukebot">Watch demo <span aria-hidden="true">▶</span></button>
+            </div>
+          </li>
+
+          <li class="index__row" data-reveal>
+            <span class="index__num mono">07</span>
+            <div class="index__name">
+              <h4>EmoCare</h4>
+              <p class="mono">Web application</p>
+            </div>
+            <p class="index__desc">Developed an educator-student emotion tracking web application implementing role-based class filtering and custom aesthetic UI designs to monitor classroom wellness.</p>
+            <ul class="tags tags--sm" role="list"><li>Python</li><li>Streamlit</li><li>UI/UX</li></ul>
+            <div class="index__actions">
+              <button class="link-arrow" type="button" data-video="emocare">Watch demo <span aria-hidden="true">▶</span></button>
+            </div>
+          </li>
+
+          <li class="index__row" data-reveal>
+            <span class="index__num mono">08</span>
+            <div class="index__name">
+              <h4>Farz Creative Website</h4>
+              <p class="mono">Digital agency website</p>
+            </div>
+            <p class="index__desc">Engineered the primary Farz Creative corporate website to showcase digital agency services, custom digital invitations, full-stack web solutions, and brand redesign portfolios with a responsive, conversion-focused interface.</p>
+            <ul class="tags tags--sm" role="list"><li>Full-Stack Development</li><li>UI/UX Design</li><li>Web Architecture</li></ul>
+            <div class="index__actions">
+              <a class="link-arrow" href="https://farzcreative.com/" target="_blank" rel="noopener">Live site <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+
+          <li class="index__row" data-reveal>
+            <span class="index__num mono">09</span>
+            <div class="index__name">
+              <h4>JJE Auto Website</h4>
+              <p class="mono">Business system spec</p>
+            </div>
+            <p class="index__desc">Designed a comprehensive web-based inventory management and booking system specification alongside a complete business case study to streamline local operations.</p>
+            <ul class="tags tags--sm" role="list"><li>Business Analysis</li><li>System Spec</li></ul>
+            <div class="index__actions"></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 06 · EDUCATION & ACHIEVEMENTS -->
+    <section class="section education" id="education" data-theme="light" aria-labelledby="education-title">
+      <div class="label mono"><span>(06) Education &amp; recognition</span><span>Learning in public</span></div>
+
+      <h2 class="display" id="education-title" data-split>Always <em class="hl">learning</em>.</h2>
+
+      <div class="edu">
+        <div class="edu__degree" data-reveal>
+          <p class="mono">Education</p>
+          <h3>Bachelor of Computer Science <span>(Hons.)</span></h3>
+        </div>
+
+        <div class="edu__group" data-reveal>
+          <h3 class="edu__group-title mono">Security &amp; technical training</h3>
+          <ul class="edu__list" role="list">
+            <li><span class="edu__what">AI Security Learning Path</span><span class="edu__who mono">TryHackMe · Nov 2026</span></li>
+            <li><span class="edu__what">Understanding Digital Transformation</span><span class="edu__who mono">MyDigital Corporation</span></li>
+          </ul>
+        </div>
+
+        <div class="edu__group" data-reveal>
+          <h3 class="edu__group-title mono">Competitions</h3>
+          <ul class="edu__list" role="list">
+            <li><span class="edu__what">Malaysia Data Innovation Talent Datathon (MDIT)</span><span class="edu__who mono">Participant</span></li>
+            <li><span class="edu__what">Program Jaguh Keusahawanan Nasional Siri 4/2026</span><span class="edu__who mono">Participant</span></li>
+            <li><span class="edu__what">Perak State Innovation Convention 2026</span><span class="edu__who mono">Participant</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · CONTACT -->
+    <section class="contact" id="contact" data-theme="accent" aria-labelledby="contact-title">
+      <div class="label mono"><span>(07) Contact</span><span>Open to internships &amp; collaborations</span></div>
+
+      <h2 class="contact__title" id="contact-title" data-split>Let's <em>talk</em>.</h2>
+
+      <div class="contact__grid">
+        <div class="contact__mail">
+          <p class="mono">Write to me</p>
+          <a class="contact__email" href="mailto:syfqhblqs04@gmail.com" data-cursor="Email">syfqhblqs04<wbr>@gmail.com</a>
+          <button class="copy mono" type="button" data-copy="syfqhblqs04@gmail.com">
+            <span class="copy__label">Copy address</span>
+          </button>
+          <span class="sr-only" aria-live="polite" data-copy-status></span>
+        </div>
+        <ul class="contact__links" role="list">
+          <li><a href="https://www.linkedin.com/in/nursyafiqahbalqis04/" target="_blank" rel="noopener"><span>LinkedIn</span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/syafiqahBalqis" target="_blank" rel="noopener"><span>GitHub</span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://syafiqahbalqis.github.io/" target="_blank" rel="noopener"><span>Legacy portfolio</span><span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- SIGNATURE FOOTER -->
+  <footer class="footer" data-theme="dark">
+    <div class="footer__top">
+      <p class="footer__made">Designed &amp; developed with <span class="heart" aria-label="love">♡</span> by Balqis.</p>
+      <a class="footer__top-link mono" href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
-
-    <!-- Global Photo Gallery Modal -->
-    <div class="modal-overlay" id="galleryModal" onclick="closeGallery(event)">
-        <div class="modal-content" onclick="event.stopPropagation()">
-            <button class="close-modal" onclick="closeGallery(event)" aria-label="Close Gallery">&times;</button>
-            <h3 id="galleryTitle" style="margin-bottom: 0.3rem; font-size: 1.5rem; color: var(--dark-green);">Project Screenshots</h3>
-            <p style="font-size: 0.9rem; color: var(--rust-orange); font-weight: 600;">Website & interface preview</p>
-
-            <div class="gallery-viewport">
-                <button class="gallery-nav-btn gallery-prev" onclick="changeSlide(-1)" aria-label="Previous image">&#10094;</button>
-                <img id="galleryImage" src="" alt="Project screenshot">
-                <button class="gallery-nav-btn gallery-next" onclick="changeSlide(1)" aria-label="Next image">&#10095;</button>
-            </div>
-
-            <div class="gallery-footer">
-                <span id="galleryCaption"></span>
-                <span class="gallery-counter" id="galleryCounter">1 / 1</span>
-            </div>
-        </div>
+    <p class="footer__sig" aria-label="balqis.niskara"><span aria-hidden="true">balqis<b>.</b>niskara</span></p>
+    <div class="footer__bottom mono">
+      <span>© 2026 BALQIS. All rights reserved.</span>
+      <span class="footer__social">
+        <a href="https://github.com/syafiqahBalqis" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/nursyafiqahbalqis04/" target="_blank" rel="noopener">LinkedIn</a>
+      </span>
     </div>
+  </footer>
 
-    <script>
-        // Mobile Navigation Toggle
-        const hamburger = document.getElementById('hamburger-menu');
-        const navLinks = document.getElementById('nav-links');
+  <!-- Gallery dialog -->
+  <dialog class="modal" id="gallery" aria-labelledby="gallery-title">
+    <div class="modal__head">
+      <div>
+        <p class="mono" id="gallery-caption">Dashboard — 1</p>
+        <h3 id="gallery-title">Smart V2I Traffic Signal Management System</h3>
+      </div>
+      <button class="modal__close" type="button" data-close aria-label="Close gallery">✕</button>
+    </div>
+    <div class="modal__stage">
+      <img id="gallery-image" src="" alt="">
+    </div>
+    <div class="modal__foot mono">
+      <button type="button" class="modal__nav" data-step="-1" aria-label="Previous screenshot">← Prev</button>
+      <span id="gallery-counter">1 / 3</span>
+      <button type="button" class="modal__nav" data-step="1" aria-label="Next screenshot">Next →</button>
+    </div>
+  </dialog>
 
-        hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('active');
-            navLinks.classList.toggle('active');
-        });
+  <!-- Video dialog -->
+  <dialog class="modal" id="video" aria-labelledby="video-title">
+    <div class="modal__head">
+      <div>
+        <p class="mono">Project demo</p>
+        <h3 id="video-title">Demo</h3>
+      </div>
+      <button class="modal__close" type="button" data-close aria-label="Close video">✕</button>
+    </div>
+    <div class="modal__video"><iframe id="video-frame" title="Project demo video" src="about:blank" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+  </dialog>
 
-        function closeNav() {
-            hamburger.classList.remove('active');
-            navLinks.classList.remove('active');
-        }
+  <!-- Cursor + hover preview (pointer devices only) -->
+  <div class="cursor is-hidden" aria-hidden="true"><span class="cursor__label"></span></div>
+  <div class="preview" aria-hidden="true"><img alt=""></div>
 
-        // Video Modal Logic
-        const modal = document.getElementById('videoModal');
-        const modalTitle = document.getElementById('modalTitle');
-        const videoPlayer = document.getElementById('demoPlayer');
-
-        const videoData = {
-            'wedding-demo': { title: 'Digital Wedding Platform Demo', src: 'assets/videos/wedding-demo.mp4' },
-            'sapujerr-demo': { title: 'SapuJerr Platform Demo', src: 'assets/videos/sapujerr-demo.mp4' },
-            'cafebunga-demo': { title: 'Cafe Bunga System Demo', src: 'assets/videos/cafebunga-demo.mp4' },
-            'traffic-demo': { title: 'Smart V2I Traffic Signal Management System Demo', src: 'assets/videos/traffic-demo.mp4' },
-            'jje-auto-demo': { title: 'JJE Auto System Demo', src: 'assets/videos/jje-auto-demo.mp4' },
-            'taukebot-demo': { title: 'TaukeBot AI Assistant Demo', src: 'https://www.youtube.com/embed/E0EMJjinqAg' },
-            'emocare-demo': { title: 'EmoCare Web Application Demo', src: 'https://www.youtube.com/embed/YMVKTD5yjZI' },
-        }; 
-
-        function openModal(projectId) {
-            if (videoData[projectId]) {
-                modalTitle.innerText = videoData[projectId].title;
-                videoPlayer.src = videoData[projectId].src;
-            }
-            modal.classList.add('active');
-            document.body.style.overflow = 'hidden'; 
-        }
-
-        function closeModal(e) {
-            if (e) e.preventDefault();
-            modal.classList.remove('active');
-            document.body.style.overflow = '';
-            videoPlayer.src = ''; 
-        }
-
-        // Photo Gallery Modal Logic
-        const galleryModal = document.getElementById('galleryModal');
-        const galleryTitle = document.getElementById('galleryTitle');
-        const galleryImage = document.getElementById('galleryImage');
-        const galleryCaption = document.getElementById('galleryCaption');
-        const galleryCounter = document.getElementById('galleryCounter');
-
-        const galleryData = {
-            'traffic-gallery': {
-                title: 'Smart V2I Traffic Signal Management System',
-                photos: [
-                    { src: 'assets/images/projectPic/traffic_light/dashboard1.png', caption: 'Traffic Control Dashboard — Overview 1' },
-                    { src: 'assets/images/projectPic/traffic_light/dashboard2.png', caption: 'Traffic Control Dashboard — Overview 2' },
-                    { src: 'assets/images/projectPic/traffic_light/dashboard3.png', caption: 'Traffic Control Dashboard — Overview 3' }
-                ]
-            }
-        };
-
-        let currentGallery = [];
-        let currentSlide = 0;
-
-        function openGallery(galleryId) {
-            if (!galleryData[galleryId]) return;
-            galleryTitle.innerText = galleryData[galleryId].title;
-            currentGallery = galleryData[galleryId].photos;
-            currentSlide = 0;
-            updateGalleryView();
-            galleryModal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function updateGalleryView() {
-            const item = currentGallery[currentSlide];
-            galleryImage.src = item.src;
-            galleryImage.alt = item.caption;
-            galleryCaption.innerText = item.caption;
-            galleryCounter.innerText = `${currentSlide + 1} / ${currentGallery.length}`;
-        }
-
-        function changeSlide(direction) {
-            if (!currentGallery.length) return;
-            currentSlide = (currentSlide + direction + currentGallery.length) % currentGallery.length;
-            updateGalleryView();
-        }
-
-        function closeGallery(e) {
-            if (e) e.preventDefault();
-            galleryModal.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-
-        // Keyboard Controls for Modals
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                if (modal.classList.contains('active')) closeModal();
-                if (galleryModal.classList.contains('active')) closeGallery();
-            }
-            if (galleryModal.classList.contains('active')) {
-                if (e.key === 'ArrowRight') changeSlide(1);
-                if (e.key === 'ArrowLeft') changeSlide(-1);
-            }
-        });
-    </script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
