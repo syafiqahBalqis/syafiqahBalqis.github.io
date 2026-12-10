@@ -220,6 +220,86 @@
     });
   });
 
+  /* process stage detail dialog (works with or without motion) */
+  const processStages = [
+    {
+      num: '01',
+      title: '01 — UNDERSTAND',
+      desc: 'Identify the problem, understand user needs, define requirements and recognise technical constraints.',
+      points: [
+        'Clarify who the user is, what friction they experience and what outcome actually matters.',
+        'Separate core functional requirements from nice-to-have scope early.',
+        'Map out real-world constraints such as time, hardware, APIs, security and deployment limits.',
+      ],
+    },
+    {
+      num: '02',
+      title: '02 — ANALYSE',
+      desc: 'Break complex challenges into smaller problems, investigate possible approaches and evaluate suitable technologies.',
+      points: [
+        'Decompose large systems into clear, testable modules and data flows.',
+        'Compare candidate architectures, frameworks and third-party services against trade-offs.',
+        'Prototype or spike unfamiliar integrations before committing to a full implementation.',
+      ],
+    },
+    {
+      num: '03',
+      title: '03 — BUILD',
+      desc: 'Translate ideas into practical solutions through development, experimentation and implementation.',
+      points: [
+        'Implement clean, maintainable code across frontend, backend, data or AI pipelines.',
+        'Iterate through working milestones rather than waiting until everything is finished.',
+        'Keep usability, edge cases and responsiveness in mind while building.',
+      ],
+    },
+    {
+      num: '04',
+      title: '04 — IMPROVE',
+      desc: 'Test the solution, identify weaknesses, evaluate results and refine the implementation.',
+      points: [
+        'Verify behaviour against edge cases, failure modes and real user flows.',
+        'Review performance, clarity and visual polish to remove unnecessary friction.',
+        'Use feedback and observed results to refine architecture and interface details.',
+      ],
+    },
+  ];
+  const processDlg = $('#process-modal');
+  let stageIdx = 0;
+
+  function renderStage() {
+    const s = processStages[stageIdx];
+    $('#process-modal-kicker').textContent = `Stage ${s.num} of 04`;
+    $('#process-modal-title').textContent = s.title;
+    $('#process-modal-desc').textContent = s.desc;
+    $('#process-modal-counter').textContent = `${s.num} / 04`;
+    const list = $('#process-modal-points');
+    list.textContent = '';
+    s.points.forEach((pt) => {
+      const li = document.createElement('li');
+      li.textContent = pt;
+      list.appendChild(li);
+    });
+  }
+
+  if (processDlg) {
+    $$('[data-stage]').forEach((btn) => btn.addEventListener('click', () => {
+      stageIdx = Number(btn.dataset.stage) || 0;
+      renderStage();
+      openDialog(processDlg);
+    }));
+    $$('[data-stage-step]', processDlg).forEach((b) => b.addEventListener('click', () => {
+      stageIdx = (stageIdx + Number(b.dataset.stageStep) + processStages.length) % processStages.length;
+      renderStage();
+    }));
+    processDlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { stageIdx = (stageIdx + 1) % processStages.length; renderStage(); }
+      if (e.key === 'ArrowLeft') { stageIdx = (stageIdx - 1 + processStages.length) % processStages.length; renderStage(); }
+    });
+    $$('[data-close]', processDlg).forEach((b) => b.addEventListener('click', () => processDlg.close()));
+    processDlg.addEventListener('click', (e) => { if (e.target === processDlg) processDlg.close(); });
+    processDlg.addEventListener('close', () => { lenis && lenis.start(); });
+  }
+
   /* ------------------------------------------------------------------------
      5. Copy email
      ------------------------------------------------------------------------ */
@@ -442,6 +522,58 @@
       ease: 'none',
       scrollTrigger: { trigger: timeline, start: 'top 75%', end: 'bottom 60%', scrub: true },
     });
+  }
+
+  /* process: sequential drop-in reveal + subtle desktop pendulum sway */
+  const processStage = $('.process__stage');
+  if (processStage) {
+    const beam = $('.process__beam', processStage);
+    const hangs = $$('.process__hang', processStage);
+    const desktopHang = matchMedia('(min-width: 1024px)').matches;
+
+    const processTl = gsap.timeline({
+      scrollTrigger: { trigger: processStage, start: 'top 82%', once: true },
+    });
+    if (beam && desktopHang) {
+      processTl.fromTo(beam, { scaleX: 0 }, { scaleX: 1, duration: .9, ease: 'expo.out' });
+    }
+    processTl.fromTo(hangs,
+      { y: desktopHang ? -28 : 24, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 1.05,
+        ease: 'expo.out',
+        stagger: .14,
+        onComplete: () => {
+          if (!desktopHang) return;
+          hangs.forEach((hang, i) => {
+            const angle = (i % 2 === 0 ? 1 : -1) * (.85 + i * .12);
+            const sway = gsap.fromTo(hang,
+              { rotation: -angle },
+              {
+                rotation: angle,
+                duration: 3.8 + i * .45,
+                ease: 'sine.inOut',
+                repeat: -1,
+                yoyo: true,
+              }
+            );
+            hang.addEventListener('pointerenter', () => {
+              sway.pause();
+              gsap.to(hang, { rotation: 0, duration: .45, ease: 'expo.out', overwrite: 'auto' });
+            });
+            hang.addEventListener('pointerleave', () => { sway.play(); });
+            hang.addEventListener('focusin', () => {
+              sway.pause();
+              gsap.to(hang, { rotation: 0, duration: .45, ease: 'expo.out', overwrite: 'auto' });
+            });
+            hang.addEventListener('focusout', () => { sway.play(); });
+          });
+        },
+      },
+      beam && desktopHang ? '-=.55' : 0
+    );
   }
 
   /* contact: title letters rise, footer signature slides in */

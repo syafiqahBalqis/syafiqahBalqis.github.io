@@ -67,6 +67,7 @@
       <a href="#about"><span data-roll>About</span></a>
       <a href="#toolkit"><span data-roll>Toolkit</span></a>
       <a href="#experience"><span data-roll>Experience</span></a>
+      <a href="#process"><span data-roll>Process</span></a>
       <a href="#work"><span data-roll>Work</span></a>
       <a href="#contact" class="nav__cta"><span>Say hello</span></a>
     </nav>
@@ -82,6 +83,7 @@
       <a href="#about"><span class="mono">02</span>About</a>
       <a href="#toolkit"><span class="mono">03</span>Toolkit</a>
       <a href="#experience"><span class="mono">04</span>Experience</a>
+      <a href="#process"><span class="mono">—</span>Process</a>
       <a href="#work"><span class="mono">05</span>Work</a>
       <a href="#education"><span class="mono">06</span>Education</a>
       <a href="#contact"><span class="mono">07</span>Contact</a>
@@ -257,6 +259,76 @@
           <a class="link-arrow" href="#contact">Start a conversation <span aria-hidden="true">→</span></a>
         </li>
       </ol>
+    </section>
+
+    <!-- HOW I SOLVE PROBLEMS -->
+    <section class="section process" id="process" data-theme="light" aria-labelledby="process-title">
+      <div class="label mono"><span>Methodology</span><span>From problem to solution</span></div>
+
+      <div class="process__header">
+        <h2 class="display process__title" id="process-title" data-split>HOW I <span class="hl">SOLVE</span> PROBLEMS<span class="dot">.</span></h2>
+        <p class="process__lead" data-reveal>
+          I approach challenges with curiosity, structured thinking and a willingness to experiment. My goal is to understand the problem, explore possible solutions, build with purpose and continuously improve.
+        </p>
+      </div>
+
+      <div class="process__stage" aria-label="Problem-solving stages">
+        <div class="process__beam" aria-hidden="true"></div>
+
+        <ol class="process__hangs" role="list">
+          <li class="process__hang process__hang--1">
+            <span class="process__pin" aria-hidden="true"></span>
+            <span class="process__cord" aria-hidden="true"></span>
+            <button class="process__panel" type="button" data-stage="0" aria-haspopup="dialog" aria-controls="process-modal">
+              <span class="process__panel-top">
+                <span class="process__marker mono">01</span>
+                <span class="process__cue mono" aria-hidden="true">Inspect ↗</span>
+              </span>
+              <span class="process__step-title">UNDERSTAND</span>
+              <span class="process__step-desc">Identify the problem, understand user needs, define requirements and recognise technical constraints.</span>
+            </button>
+          </li>
+
+          <li class="process__hang process__hang--2">
+            <span class="process__pin" aria-hidden="true"></span>
+            <span class="process__cord" aria-hidden="true"></span>
+            <button class="process__panel" type="button" data-stage="1" aria-haspopup="dialog" aria-controls="process-modal">
+              <span class="process__panel-top">
+                <span class="process__marker mono">02</span>
+                <span class="process__cue mono" aria-hidden="true">Inspect ↗</span>
+              </span>
+              <span class="process__step-title">ANALYSE</span>
+              <span class="process__step-desc">Break complex challenges into smaller problems, investigate possible approaches and evaluate suitable technologies.</span>
+            </button>
+          </li>
+
+          <li class="process__hang process__hang--3">
+            <span class="process__pin" aria-hidden="true"></span>
+            <span class="process__cord" aria-hidden="true"></span>
+            <button class="process__panel" type="button" data-stage="2" aria-haspopup="dialog" aria-controls="process-modal">
+              <span class="process__panel-top">
+                <span class="process__marker mono">03</span>
+                <span class="process__cue mono" aria-hidden="true">Inspect ↗</span>
+              </span>
+              <span class="process__step-title">BUILD</span>
+              <span class="process__step-desc">Translate ideas into practical solutions through development, experimentation and implementation.</span>
+            </button>
+          </li>
+
+          <li class="process__hang process__hang--4">
+            <span class="process__pin" aria-hidden="true"></span>
+            <span class="process__cord" aria-hidden="true"></span>
+            <button class="process__panel" type="button" data-stage="3" aria-haspopup="dialog" aria-controls="process-modal">
+              <span class="process__panel-top">
+                <span class="process__marker mono">04</span>
+                <span class="process__cue mono" aria-hidden="true">Inspect ↗</span>
+              </span>
+              <span class="process__step-title">IMPROVE</span>
+              <span class="process__step-desc">Test the solution, identify weaknesses, evaluate results and refine the implementation.</span>
+            </button>
+          </li>
+        </ol>
+      </div>
     </section>
 
     <!-- 05 · WORK -->
@@ -507,6 +579,29 @@
       </span>
     </div>
   </footer>
+
+  <!-- Process stage dialog -->
+  <dialog class="modal process__modal" id="process-modal" aria-labelledby="process-modal-title">
+    <div class="modal__head">
+      <div>
+        <p class="mono" id="process-modal-kicker">Stage 01 of 04</p>
+        <h3 id="process-modal-title">01 — UNDERSTAND</h3>
+      </div>
+      <button class="modal__close" type="button" data-close aria-label="Close stage details">✕</button>
+    </div>
+    <div class="process__modal-body">
+      <p class="process__modal-lead" id="process-modal-desc"></p>
+      <div class="process__modal-block">
+        <p class="mono process__modal-sub">Focus in this stage</p>
+        <ul class="process__modal-list" id="process-modal-points" role="list"></ul>
+      </div>
+    </div>
+    <div class="modal__foot mono">
+      <button type="button" class="modal__nav" data-stage-step="-1" aria-label="Previous stage">← Prev</button>
+      <span id="process-modal-counter">01 / 04</span>
+      <button type="button" class="modal__nav" data-stage-step="1" aria-label="Next stage">Next →</button>
+    </div>
+  </dialog>
 
   <!-- Gallery dialog -->
   <dialog class="modal" id="gallery" aria-labelledby="gallery-title">
