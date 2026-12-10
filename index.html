@@ -79,14 +79,14 @@
 
   <!-- Full-screen menu (mobile / tablet) -->
   <div class="menu" id="menu" hidden>
-    <nav class="menu__links" aria-label="Mobile">
-      <a href="#about"><span class="mono">02</span>About</a>
-      <a href="#toolkit"><span class="mono">03</span>Toolkit</a>
-      <a href="#experience"><span class="mono">04</span>Experience</a>
-      <a href="#process"><span class="mono">—</span>Process</a>
-      <a href="#work"><span class="mono">05</span>Work</a>
-      <a href="#education"><span class="mono">06</span>Education</a>
-      <a href="#contact"><span class="mono">07</span>Contact</a>
+    <nav class="menu__links" aria-label="Menu">
+      <a href="#about"><span class="menu__num mono">02</span><span class="menu__text">About</span></a>
+      <a href="#toolkit"><span class="menu__num mono">03</span><span class="menu__text">Toolkit</span></a>
+      <a href="#experience"><span class="menu__num mono">04</span><span class="menu__text">Experience</span></a>
+      <a href="#process"><span class="menu__num mono">05</span><span class="menu__text">Process</span></a>
+      <a href="#work"><span class="menu__num mono">06</span><span class="menu__text">Work</span></a>
+      <a href="#education"><span class="menu__num mono">07</span><span class="menu__text">Education</span></a>
+      <a href="#contact"><span class="menu__num mono">08</span><span class="menu__text">Contact</span></a>
     </nav>
     <div class="menu__foot mono">
       <a href="mailto:syfqhblqs04@gmail.com">syfqhblqs04@gmail.com</a>
@@ -261,9 +261,9 @@
       </ol>
     </section>
 
-    <!-- HOW I SOLVE PROBLEMS -->
+    <!-- 05 · PROCESS — HOW I SOLVE PROBLEMS -->
     <section class="section process" id="process" data-theme="light" aria-labelledby="process-title">
-      <div class="label mono"><span>Methodology</span><span>From problem to solution</span></div>
+      <div class="label mono"><span>(05) Process</span><span>From problem to solution</span></div>
 
       <div class="process__header">
         <h2 class="display process__title" id="process-title" data-split>HOW I <span class="hl">SOLVE</span> PROBLEMS<span class="dot">.</span></h2>
@@ -272,7 +272,7 @@
         </p>
       </div>
 
-      <div class="process__stage" aria-label="Problem-solving stages">
+      <div class="process__stage" role="group" aria-label="Problem-solving stages">
         <div class="process__beam" aria-hidden="true"></div>
 
         <ol class="process__hangs" role="list">
@@ -280,12 +280,10 @@
             <span class="process__pin" aria-hidden="true"></span>
             <span class="process__cord" aria-hidden="true"></span>
             <button class="process__panel" type="button" data-stage="0" aria-haspopup="dialog" aria-controls="process-modal">
-              <span class="process__panel-top">
-                <span class="process__marker mono">01</span>
-                <span class="process__cue mono" aria-hidden="true">Inspect ↗</span>
-              </span>
+              <span class="process__marker mono"><span class="sr-only">Stage </span>01</span>
               <span class="process__step-title">UNDERSTAND</span>
               <span class="process__step-desc">Identify the problem, understand user needs, define requirements and recognise technical constraints.</span>
+              <span class="process__cue mono" aria-hidden="true"><span>Stage details</span><span class="process__cue-icon">+</span></span>
             </button>
           </li>
 
@@ -293,12 +291,10 @@
             <span class="process__pin" aria-hidden="true"></span>
             <span class="process__cord" aria-hidden="true"></span>
             <button class="process__panel" type="button" data-stage="1" aria-haspopup="dialog" aria-controls="process-modal">
-              <span class="process__panel-top">
-                <span class="process__marker mono">02</span>
-                <span class="process__cue mono" aria-hidden="true">Inspect ↗</span>
-              </span>
+              <span class="process__marker mono"><span class="sr-only">Stage </span>02</span>
               <span class="process__step-title">ANALYSE</span>
               <span class="process__step-desc">Break complex challenges into smaller problems, investigate possible approaches and evaluate suitable technologies.</span>
+              <span class="process__cue mono" aria-hidden="true"><span>Stage details</span><span class="process__cue-icon">+</span></span>
             </button>
           </li>
 
@@ -306,12 +302,10 @@
             <span class="process__pin" aria-hidden="true"></span>
             <span class="process__cord" aria-hidden="true"></span>
             <button class="process__panel" type="button" data-stage="2" aria-haspopup="dialog" aria-controls="process-modal">
-              <span class="process__panel-top">
-                <span class="process__marker mono">03</span>
-                <span class="process__cue mono" aria-hidden="true">Inspect ↗</span>
-              </span>
+              <span class="process__marker mono"><span class="sr-only">Stage </span>03</span>
               <span class="process__step-title">BUILD</span>
               <span class="process__step-desc">Translate ideas into practical solutions through development, experimentation and implementation.</span>
+              <span class="process__cue mono" aria-hidden="true"><span>Stage details</span><span class="process__cue-icon">+</span></span>
             </button>
           </li>
 
@@ -319,21 +313,19 @@
             <span class="process__pin" aria-hidden="true"></span>
             <span class="process__cord" aria-hidden="true"></span>
             <button class="process__panel" type="button" data-stage="3" aria-haspopup="dialog" aria-controls="process-modal">
-              <span class="process__panel-top">
-                <span class="process__marker mono">04</span>
-                <span class="process__cue mono" aria-hidden="true">Inspect ↗</span>
-              </span>
+              <span class="process__marker mono"><span class="sr-only">Stage </span>04</span>
               <span class="process__step-title">IMPROVE</span>
               <span class="process__step-desc">Test the solution, identify weaknesses, evaluate results and refine the implementation.</span>
+              <span class="process__cue mono" aria-hidden="true"><span>Stage details</span><span class="process__cue-icon">+</span></span>
             </button>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- 05 · WORK -->
+    <!-- 06 · WORK -->
     <section class="section work" id="work" data-theme="dark" aria-labelledby="work-title">
-      <div class="label mono"><span>(05) Selected work</span><span>09 projects</span></div>
+      <div class="label mono"><span>(06) Selected work</span><span>09 projects</span></div>
 
       <h2 class="display" id="work-title" data-split>Projects, <em class="hl">shipped</em> &amp; studied.</h2>
 
@@ -509,9 +501,9 @@
       </div>
     </section>
 
-    <!-- 06 · EDUCATION & ACHIEVEMENTS -->
+    <!-- 07 · EDUCATION & ACHIEVEMENTS -->
     <section class="section education" id="education" data-theme="light" aria-labelledby="education-title">
-      <div class="label mono"><span>(06) Education &amp; recognition</span><span>Learning in public</span></div>
+      <div class="label mono"><span>(07) Education &amp; recognition</span><span>Learning in public</span></div>
 
       <h2 class="display" id="education-title" data-split>Always <em class="hl">learning</em>.</h2>
 
@@ -540,9 +532,9 @@
       </div>
     </section>
 
-    <!-- 07 · CONTACT -->
+    <!-- 08 · CONTACT -->
     <section class="contact" id="contact" data-theme="accent" aria-labelledby="contact-title">
-      <div class="label mono"><span>(07) Contact</span><span>Open to internships &amp; collaborations</span></div>
+      <div class="label mono"><span>(08) Contact</span><span>Open to internships &amp; collaborations</span></div>
 
       <h2 class="contact__title" id="contact-title" data-split>Let's <em>talk</em>.</h2>
 

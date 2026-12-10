@@ -106,8 +106,30 @@
 
   function setNavTheme(theme) { if (nav.dataset.navTheme !== theme) nav.dataset.navTheme = theme; }
   const themed = $$('[data-theme]');
+
+  // current-section indicator for the desktop links and the full-screen menu
+  const sectionLinks = $$('.nav__links a[href^="#"], .menu__links a[href^="#"]');
+  const trackedSections = [...new Set(sectionLinks.map((a) => a.getAttribute('href')))]
+    .map((id) => $(id)).filter(Boolean);
+  let currentId = null;
+  function updateCurrent() {
+    const line = window.innerHeight * .35;
+    let id = null;
+    for (const s of trackedSections) {
+      const r = s.getBoundingClientRect();
+      if (r.top <= line && r.bottom > line) { id = '#' + s.id; break; }
+    }
+    if (id === currentId) return;
+    currentId = id;
+    sectionLinks.forEach((a) => {
+      if (a.getAttribute('href') === id) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  }
+
   function updateNav() {
     nav.classList.toggle('is-scrolled', window.scrollY > 40);
+    updateCurrent();
     if (!menu.hidden) return;
     const probe = nav.offsetHeight / 2;
     for (const s of themed) {
@@ -119,8 +141,13 @@
   window.addEventListener('resize', updateNav);
   updateNav();
 
+  // while the menu covers the page, the page behind it leaves the tab order
+  const behindMenu = $$('main, .footer');
+  const setInert = (on) => behindMenu.forEach((el) => { el.inert = on; });
+
   function openMenu() {
     menu.hidden = false;
+    setInert(true);
     toggle.setAttribute('aria-expanded', 'true');
     toggle.querySelector('.nav__toggle-label').textContent = 'Close';
     setNavTheme('dark');
@@ -135,6 +162,7 @@
   function closeMenu(focusToggle = true) {
     if (menu.hidden) return;
     menu.hidden = true;
+    setInert(false);
     toggle.setAttribute('aria-expanded', 'false');
     toggle.querySelector('.nav__toggle-label').textContent = 'Menu';
     document.body.style.overflow = '';
@@ -144,7 +172,17 @@
   }
   toggle.addEventListener('click', () => (menu.hidden ? openMenu() : closeMenu()));
   $$('a', menu).forEach((a) => a.addEventListener('click', () => closeMenu(false)));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+  document.addEventListener('keydown', (e) => {
+    if (menu.hidden) return;
+    if (e.key === 'Escape') { closeMenu(); return; }
+    // keep Tab cycling between the menu toggle and the menu's own links
+    if (e.key === 'Tab') {
+      const stops = [toggle, ...$$('a', menu)];
+      const i = stops.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); stops[stops.length - 1].focus(); }
+      else if (!e.shiftKey && i === stops.length - 1) { e.preventDefault(); stops[0].focus(); }
+    }
+  });
   matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches) closeMenu(false); });
 
   /* ------------------------------------------------------------------------
@@ -524,56 +562,111 @@
     });
   }
 
-  /* process: sequential drop-in reveal + subtle desktop pendulum sway */
+  /* process: suspended plates ---------------------------------------------
+     Desktop: the rail draws, pins land, cords drop, plates fall into place and
+     settle with a damped swing; then each idles in a slow pendulum whose period
+     follows its cord length. Pointer entry nudges a plate the way a touch would.
+     Below 1024px: each link of the chain plays its own reveal as it scrolls in. */
   const processStage = $('.process__stage');
   if (processStage) {
     const beam = $('.process__beam', processStage);
     const hangs = $$('.process__hang', processStage);
-    const desktopHang = matchMedia('(min-width: 1024px)').matches;
+    const pins = hangs.map((h) => $('.process__pin', h));
+    const cords = hangs.map((h) => $('.process__cord', h));
+    const panels = hangs.map((h) => $('.process__panel', h));
+    const mm = gsap.matchMedia();
 
-    const processTl = gsap.timeline({
-      scrollTrigger: { trigger: processStage, start: 'top 82%', once: true },
+    mm.add('(min-width: 1024px)', () => {
+      gsap.set(beam, { scaleX: 0 });
+      gsap.set(pins, { scale: 0 });
+      gsap.set(cords, { scaleY: 0 });
+      gsap.set(panels, { y: -36, opacity: 0 });
+
+      const sways = [];
+      const amp = (i) => .45 + (i % 2) * .15;            // degrees: barely-there
+      const period = (i) => 3.4 + i * .55;               // longer cord, slower swing
+
+      function idle(hang, i) {
+        sways[i] && sways[i].kill();
+        gsap.killTweensOf(hang);
+        const a = amp(i) * (i % 2 ? -1 : 1);
+        sways[i] = gsap.timeline({ repeat: -1, yoyo: true })
+          .to(hang, { rotation: a, duration: period(i) / 2, ease: 'sine.inOut' })
+          .to(hang, { rotation: -a, duration: period(i), ease: 'sine.inOut' });
+      }
+
+      const tl = gsap.timeline({
+        scrollTrigger: { trigger: processStage, start: 'top 80%', once: true },
+        defaults: { ease: 'expo.out' },
+        onComplete: () => hangs.forEach(idle),
+      });
+      tl.to(beam, { scaleX: 1, duration: 1.1, ease: 'expo.inOut' })
+        .to(pins, { scale: 1, duration: .5, stagger: .1, ease: 'back.out(3)' }, '-=.45')
+        .to(cords, { scaleY: 1, duration: .7, stagger: .1, ease: 'power3.out' }, '-=.35')
+        .to(panels, { y: 0, opacity: 1, duration: .9, stagger: .1, clearProps: 'transform,opacity' }, '<.25')
+        .fromTo(hangs, { rotation: (i) => (i % 2 ? -3.2 : 3.2) },
+          { rotation: 0, duration: 2.2, stagger: .1, ease: 'elastic.out(1, .32)' }, '<');
+
+      // pause the idle loop while the section is off screen
+      const visibility = ScrollTrigger.create({
+        trigger: processStage, start: 'top bottom', end: 'bottom top',
+        onToggle: (self) => sways.forEach((t) => t && (self.isActive ? t.resume() : t.pause())),
+      });
+
+      const cleanups = hangs.map((hang, i) => {
+        let lastX = null;
+        const onMove = (e) => { lastX = e.clientX; };
+        const nudge = (e) => {
+          if (!sways[i]) return; // entrance still running
+          sways[i].pause();
+          // a positive rotation swings the plate's free end left, so entering from
+          // the left (negative offset) gives a negative kick and pushes it right
+          const r = hang.getBoundingClientRect();
+          const x = e && e.clientX != null ? e.clientX : lastX;
+          const from = x == null ? 0 : x - (r.left + r.width / 2);
+          const kick = gsap.utils.clamp(-2.4, 2.4, from / r.width * 4);
+          gsap.killTweensOf(hang);
+          gsap.timeline()
+            .to(hang, { rotation: kick, duration: .22, ease: 'power2.out' })
+            .to(hang, { rotation: 0, duration: 1.6, ease: 'elastic.out(1, .3)' });
+        };
+        const settle = () => { if (!sways[i]) return; sways[i].pause(); gsap.to(hang, { rotation: 0, duration: .5, ease: 'expo.out', overwrite: true }); };
+        const release = () => { if (sways[i]) idle(hang, i); };
+        const onFocusOut = (e) => { if (!hang.contains(e.relatedTarget)) release(); };
+        hang.addEventListener('pointermove', onMove);
+        hang.addEventListener('pointerenter', nudge);
+        hang.addEventListener('pointerleave', release);
+        hang.addEventListener('focusin', settle);
+        hang.addEventListener('focusout', onFocusOut);
+        return () => {
+          hang.removeEventListener('pointermove', onMove);
+          hang.removeEventListener('pointerenter', nudge);
+          hang.removeEventListener('pointerleave', release);
+          hang.removeEventListener('focusin', settle);
+          hang.removeEventListener('focusout', onFocusOut);
+        };
+      });
+
+      return () => {
+        sways.forEach((t) => t && t.kill());
+        visibility.kill();
+        cleanups.forEach((fn) => fn());
+      };
     });
-    if (beam && desktopHang) {
-      processTl.fromTo(beam, { scaleX: 0 }, { scaleX: 1, duration: .9, ease: 'expo.out' });
-    }
-    processTl.fromTo(hangs,
-      { y: desktopHang ? -28 : 24, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 1.05,
-        ease: 'expo.out',
-        stagger: .14,
-        onComplete: () => {
-          if (!desktopHang) return;
-          hangs.forEach((hang, i) => {
-            const angle = (i % 2 === 0 ? 1 : -1) * (.85 + i * .12);
-            const sway = gsap.fromTo(hang,
-              { rotation: -angle },
-              {
-                rotation: angle,
-                duration: 3.8 + i * .45,
-                ease: 'sine.inOut',
-                repeat: -1,
-                yoyo: true,
-              }
-            );
-            hang.addEventListener('pointerenter', () => {
-              sway.pause();
-              gsap.to(hang, { rotation: 0, duration: .45, ease: 'expo.out', overwrite: 'auto' });
-            });
-            hang.addEventListener('pointerleave', () => { sway.play(); });
-            hang.addEventListener('focusin', () => {
-              sway.pause();
-              gsap.to(hang, { rotation: 0, duration: .45, ease: 'expo.out', overwrite: 'auto' });
-            });
-            hang.addEventListener('focusout', () => { sway.play(); });
-          });
-        },
-      },
-      beam && desktopHang ? '-=.55' : 0
-    );
+
+    mm.add('(max-width: 1023px)', () => {
+      // each link of the chain: pin lands, cord drops, plate swings in about its eyelet and settles
+      hangs.forEach((hang, i) => {
+        const tl = gsap.timeline({
+          scrollTrigger: { trigger: hang, start: 'top 86%', once: true },
+        });
+        tl.fromTo(pins[i], { scale: 0 }, { scale: 1, duration: .45, ease: 'back.out(3)' })
+          .fromTo(cords[i], { scaleY: 0 }, { scaleY: 1, duration: .5, ease: 'power3.out' }, '-=.2')
+          .fromTo(panels[i], { y: -22, opacity: 0 }, { y: 0, opacity: 1, duration: .8, ease: 'expo.out', clearProps: 'transform,opacity' }, '-=.25')
+          .fromTo(hang, { rotation: i % 2 ? -2.4 : 2.4 },
+            { rotation: 0, duration: 1.6, ease: 'elastic.out(1, .38)' }, '<');
+      });
+    });
   }
 
   /* contact: title letters rise, footer signature slides in */
